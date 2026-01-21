@@ -1,45 +1,45 @@
-# Shakespeare GPT-2: Character-Level Transformer
+# Shakespeare GPT-2 & Generative Mixture Models
 
-A character-level generative language model based on the **GPT-2 Transformer** architecture, trained on the complete works of William Shakespeare. This project explores the implementation of self-attention mechanisms and generative inference strategies.
+A comprehensive exploration of generative AI, featuring a from-scratch **GPT-2 Transformer** for text generation and **Gaussian Mixture Models (GMM)** for spatial density estimation.
 
-## 🚀 Project Overview
-This repository contains a from-scratch implementation of a Transformer-based model using **PyTorch**. The goal was to bridge the gap between theoretical deep learning and practical software engineering by building a system capable of learning stylistic linguistic patterns and generating coherent text.
+## 🚀 Part 1: Shakespearean Transformer (GPT-2)
+This project implements a character-level Transformer decoder to capture the stylistic nuances of Shakespearean prose.
 
-### Key Technical Features
-* **Architecture**: 6-layer Transformer decoder using **Causal Self-Attention**.
-* **Numerical Stability**: Optimized using the **Log-Sum-Exp trick** and log-transformed variances to ensure stable gradient flow.
-* **Autoregressive Generation**: Designed to preserve the sequence property, where each character prediction depends strictly on the preceding context.
-* **Inference Optimization**: Implemented **Top-k Sampling** ($k=5$) to significantly enhance linguistic coherence compared to standard multinomial sampling.
+### Technical Highlights
+* **Architecture**: 6-layer Transformer with **Causal Self-Attention**.
+* **Numerical Stability**: Optimized using the **Log-Sum-Exp trick** to prevent underflow.
+* **Inference**: Implemented **Top-k Sampling** ($k=5$), which significantly improved coherence by filtering low-probability noise.
 
-## 📊 Training & Performance
+### Training Progress
+The model was trained for 10 epochs, showing a stable decline in cross-entropy loss and strong generalization.
 
-The model was trained for 10 epochs using **Stochastic Gradient Descent (SGD)**. The training process showed a steady decline in cross-entropy loss, indicating effective convergence without signs of significant overfitting.
+![Training Loss](assets/transformer_loss_plot.png)
 
-### Loss Convergence
-![Training Loss](assets/loss_curve.png)
-> *Note: Place your training loss graph in the `assets/` folder and name it `loss_curve.png`.*
+---
 
-## 🧠 Text Generation Analysis
-The project highlights the critical impact of sampling strategies on the quality of Generative AI. By restricting the "tail" of the probability distribution, we achieved more human-readable results.
+## 🌍 Part 2: Spatial Density Estimation (GMM)
+Beyond text, this project explores generative modeling for spatial data using **Gaussian Mixture Models** to estimate population distributions across Europe.
 
-| Sampling Method | Sample Output | Quality Observation |
-| :--- | :--- | :--- |
-| **Standard** | *"the blood I toor head, I perforeous!..."* | Captures style but contains spelling noise. |
-| **Top-k (k=5)** | *"the stand too may here h that have troing..."* | Significantly higher coherence and word structure. |
+### Key Features
+* **Optimization**: Parameters (means, variances, and mixture weights) were optimized via SGD.
+* **Stability**: Variances were optimized in logarithmic form to ensure positivity.
+* **Results**: The GMM successfully captured complex clusters, providing a continuous probability density across the dataset.
 
-### Sampling Distribution Visualization
-![Sampling Analysis](assets/sampling_results.png)
-> *Note: Place your sampling visualization image in the `assets/` folder and name it `sampling_results.png`.*
+### Visual Results (GMM vs. Original Data)
+The following plot demonstrates the model's ability to generate new coordinates that mirror the original dataset's distribution.
+
+![GMM Scatter Plot](assets/gmm_scatter.png)
+
+---
+
+## 🧠 Comparison & Insights
+* **Deep Learning vs. Statistical Modeling**: While the Transformer excels at sequential logic (text), the GMM provides an efficient way to model continuous spatial distributions.
+* **Sampling Impact**: In both models, the method of sampling (Top-k in Transformer vs. Gaussian sampling in GMM) was crucial for the quality of the generated output.
 
 ## 🛠 Tech Stack
 * **Language**: Python
-* **Deep Learning**: PyTorch
-* **Data Manipulation**: NumPy
-* **Visualization**: Matplotlib
-
-## 📈 Summary of Findings
-* **Optimization**: Batch Normalization and ReLU activation were essential for successful deep network optimization.
-* **Inference**: Top-k sampling is a vital "denoising" step for character-level models, preventing the selection of low-probability, nonsensical characters.
+* **Libraries**: PyTorch (Deep Learning), NumPy (Data Processing), Matplotlib (Visualization).
 
 ---
-**Developed by Shimon Ifrach** *E2E Software Engineer & CS Student at The Hebrew University of Jerusalem*
+**Developed by Shimon Ifrach**
+*E2E Software Engineer & CS Student at The Hebrew University of Jerusalem*
